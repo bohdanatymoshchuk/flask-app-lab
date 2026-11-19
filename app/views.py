@@ -1,7 +1,10 @@
 import logging
-from flask import render_template, redirect, url_for, flash, request
-from app import app
+
+from flask import Blueprint, render_template, redirect, url_for, flash
+
 from app.forms import ContactForm
+
+main_bp = Blueprint('main', __name__)
 
 logger = logging.getLogger('contact_logger')
 logger.setLevel(logging.INFO)
@@ -10,7 +13,7 @@ file_handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(mes
 if not logger.handlers:
     logger.addHandler(file_handler)
 
-@app.route('/contact', methods=['GET', 'POST'])
+@main_bp.route('/contact', methods=['GET', 'POST'])
 def contact():
     form = ContactForm()
     
@@ -30,16 +33,6 @@ def contact():
             logger.error(f"Помилка під час збереження повідомлення: {e}")
             flash('Сталася помилка під час обробки вашої форми.', 'danger')
 
-        # патерн post/redirect/get
-        return redirect(url_for('contact'))
+        return redirect(url_for('main.contact'))
 
     return render_template('contact.html', form=form, title='Контакти')
-
-@app.errorhandler(404)
-def not_found(e):
-    return render_template('errors/404.html', title='Не знайдено'), 404
-
-@app.errorhandler(413)
-def too_large(e):
-    flash('Файл завеликий. Максимальний розмір зображення — 2 МБ.', 'danger')
-    return redirect(request.referrer or url_for('products.list_products'))

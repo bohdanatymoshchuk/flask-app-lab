@@ -1,15 +1,52 @@
-from flask import Flask
+import os
 
-app = Flask(__name__)
-app.config.from_pyfile('../config.py')
+from flask import Flask, render_template, redirect, url_for, flash, request
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase
 
-from app import views
-from app.users.views import users_bp
-from app.products.views import products_bp
-from app.products import storage
+from app.config import config
 
-app.register_blueprint(users_bp, url_prefix='/users')
-app.register_blueprint(products_bp)
 
-with app.app_context():
-    storage.init_storage()
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
+migrate = Migrate()
+
+
+def create_app(config_name=None):
+    config_name = config_name or os.environ.get('FLASK_CONFIG', 'development')
+
+    app = Flask(__name__)
+    app.config.from_object(config[config_name])
+
+    if config_name == 'production' and not app.config.get('SECRET_KEY'):
+        raise RuntimeError('У production потрібно задати SECRET_KEY у змінних середовища.')
+
+    db.init_app(app)
+    migrate.init_app(app, db, render_as_batch=True)
+
+    from app.views import main_bp
+    from app.users.views import users_bp
+    from app.products.views import products_bp
+    from app.products import storage
+
+    app.register_blueprint(main_bp)
+    app.register_blueprint(users_bp, url_prefix='/users')
+    app.register_blueprint(products_bp)
+
+    with app.app_context():
+        storage.init_storage()
+
+    @app.errorhandler(404)
+    def not_found(e):
+        return render_template('404.html'), 404
+
+    @app.errorhandler(413)
+    def too_large(e):
+        flash('Файл завеликий. Максимальний розмір зображення — 2 МБ.', 'danger')
+        return redirect(request.referrer or url_for('products.list_products'))
+
+    return app
