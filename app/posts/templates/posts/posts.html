@@ -4,7 +4,8 @@
 {% block content %}
 <div class="container mt-4">
   <h1 class="mb-4">Пости</h1>
- 
+  <a href="{{ url_for('posts.add_post') }}" class="btn btn-success mb-3">Add Post</a>
+
   {% if not posts %}
     <div class="alert alert-info">Постів поки немає.</div>
   {% endif %}

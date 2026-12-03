@@ -1,7 +1,8 @@
-from flask import render_template
+from flask import render_template, redirect, url_for, flash, session
 
 from app import db
 from app.posts import post_bp
+from app.posts.forms import PostForm
 from app.posts.models import Post
 
 
@@ -16,3 +17,42 @@ def list_posts():
 def detail_post(id):
     post = db.get_or_404(Post, id)
     return render_template('detail_post.html', post=post, title=post.title)
+
+@post_bp.route('/create', methods=['GET', 'POST'])
+def add_post():
+    form = PostForm()
+    if form.validate_on_submit():
+        post = Post(
+            title=form.title.data,
+            content=form.content.data,
+            is_active=form.enabled.data,
+            posted=form.publish_date.data,
+            category=form.category.data,
+            author=(session.get('username') or 'Anonymous')[:20],
+        )
+        db.session.add(post)
+        db.session.commit()
+        flash('Пост успішно створено!', 'success')
+        return redirect(url_for('posts.list_posts'))
+    return render_template('add_post.html', form=form, title='Новий пост')
+
+@post_bp.route('/<int:id>/update', methods=['GET', 'POST'])
+def edit_post(id):
+    post = db.get_or_404(Post, id)
+    form = PostForm(obj=post)
+
+    if request.method == 'GET':
+        form.publish_date.data = post.posted
+        form.enabled.data = post.is_active
+
+    if form.validate_on_submit():
+        post.title = form.title.data
+        post.content = form.content.data
+        post.category = form.category.data
+        post.posted = form.publish_date.data
+        post.is_active = form.enabled.data
+        db.session.commit()
+        flash('Пост оновлено!', 'success')
+        return redirect(url_for('posts.detail_post', id=post.id))
+
+    return render_template('add_post.html', form=form, title='Редагувати пост')
