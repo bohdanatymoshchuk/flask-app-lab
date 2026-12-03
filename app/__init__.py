@@ -33,6 +33,7 @@ def create_app(config_name=None):
     from app.products.views import products_bp
     from app.posts import post_bp
     from app.products import storage
+    from app.products import models  # noqa: F401
 
     app.register_blueprint(main_bp)
     app.register_blueprint(users_bp, url_prefix='/users')
