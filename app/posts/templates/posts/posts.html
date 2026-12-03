@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Пости{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-4">Пости</h1>
+ 
+  {% if not posts %}
+    <div class="alert alert-info">Постів поки немає.</div>
+  {% endif %}
+
+  {% for post in posts %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ post.title }}</h5>
+        <p class="text-muted small">{{ post.posted.strftime('%d.%m.%Y %H:%M') }} · {{ post.category }}</p>
+        <p class="card-text">{{ post.content[:100] }}</p>
+        <a href="{{ url_for('posts.detail_post', id=post.id) }}" class="btn btn-primary">Детальніше</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
