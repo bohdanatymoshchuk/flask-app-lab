@@ -1,8 +1,8 @@
-from flask import render_template, redirect, url_for, flash, session
+from flask import render_template, redirect, url_for, flash, request, session
 
 from app import db
 from app.posts import post_bp
-from app.posts.forms import PostForm
+from app.posts.forms import PostForm, DeleteForm
 from app.posts.models import Post
 
 
@@ -56,3 +56,16 @@ def edit_post(id):
         return redirect(url_for('posts.detail_post', id=post.id))
 
     return render_template('add_post.html', form=form, title='Редагувати пост')
+
+@post_bp.route('/<int:id>/delete', methods=['GET', 'POST'])
+def delete_post(id):
+    post = db.get_or_404(Post, id)
+    form = DeleteForm()
+    if form.validate_on_submit():                  # лише POST із коректним CSRF
+        db.session.delete(post)
+        db.session.commit()
+        flash('Пост видалено.', 'success')
+        return redirect(url_for('posts.list_posts'))
+    return render_template('delete_confirm.html', post=post, form=form,
+                           title='Видалення поста')
+

@@ -16,7 +16,7 @@
 
       <div class="mt-3">
         <a href="{{ url_for('posts.edit_post', id=post.id) }}" class="btn btn-warning">Edit</a>
-        {# кнопки Edit і Delete додамо на етапах 4.3 і 4.4 #}
+        <a href="{{ url_for('posts.delete_post', id=post.id) }}" class="btn btn-danger">Delete</a>
       </div>
     </div>
   </div>

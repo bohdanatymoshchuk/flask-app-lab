@@ -187,5 +187,27 @@ class PostsTestCase(unittest.TestCase):
     def test_update_not_found(self):
         self.assertEqual(self.client.get('/post/999/update').status_code, 404)
 
+    # ---------- DELETE ----------
+    def test_delete_confirm_page_shows_title(self):
+        post_id = self.make_post(title='Doomed post')
+        response = self.client.get(f'/post/{post_id}/delete')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Doomed post', response.data)
+        self.assertIsNotNone(self.get_post(post_id))     # GET нічого не видаляє
+
+    def test_delete_post(self):
+        post_id = self.make_post()
+        response = self.client.post(f'/post/{post_id}/delete')
+        self.assertEqual(response.status_code, 302)
+        self.assertIsNone(self.get_post(post_id))
+
+    def test_delete_flash_message(self):
+        post_id = self.make_post()
+        response = self.client.post(f'/post/{post_id}/delete', follow_redirects=True)
+        self.assertIn('Пост видалено'.encode(), response.data)
+
+    def test_delete_not_found(self):
+        self.assertEqual(self.client.post('/post/999/delete').status_code, 404)
+
 if __name__ == '__main__':
     unittest.main()

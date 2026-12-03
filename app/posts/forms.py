@@ -33,6 +33,6 @@ class PostForm(FlaskForm):
     submit = SubmitField('Зберегти')
 
 
+
 class DeleteForm(FlaskForm):
-    """Порожня форма, потрібна для CSRF-токена на сторінці підтвердження видалення."""
-    submit = SubmitField('Так, видалити')
+    submit = SubmitField('Видалити')
