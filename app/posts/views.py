@@ -61,7 +61,7 @@ def edit_post(id):
 def delete_post(id):
     post = db.get_or_404(Post, id)
     form = DeleteForm()
-    if form.validate_on_submit():                  # лише POST із коректним CSRF
+    if form.validate_on_submit():
         db.session.delete(post)
         db.session.commit()
         flash('Пост видалено.', 'success')
