@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'macros/form_macros.html' import render_field %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 720px;">
+  <h2 class="mb-4">{{ title }}</h2>
+
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+
+    {{ render_field(form.title) }}
+    {{ render_field(form.content) }}
+    {{ render_field(form.category) }}
+    {{ render_field(form.publish_date) }}
+    {{ render_field(form.enabled) }}
+
+    <div class="d-flex gap-2">
+      {{ form.submit(class="btn btn-dark") }}
+      <a href="{{ url_for('posts.list_posts') }}" class="btn btn-outline-secondary">Скасувати</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

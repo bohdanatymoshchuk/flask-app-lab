@@ -33,6 +33,7 @@
         border-color: #495057 !important;
     }
 </style>
+    {% block css %}{% endblock %}
 </head>
 <body class="theme-{{ request.cookies.get('theme', 'light') }}">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
@@ -47,7 +48,8 @@
             <li class="nav-item"><a class="nav-link" href="/users/login">Вхід</a></li>
             <li class="nav-item"><a class="nav-link" href="/users/profile">Профіль</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('products.list_products') }}">Товари</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Контакти</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('main.contact') }}">Контакти</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('posts.list_posts') }}">Пости</a></li>
           </ul>
         </div>
       </div>

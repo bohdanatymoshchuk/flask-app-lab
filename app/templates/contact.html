@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'includes/_render_field.html' import render_field %}
+{% from 'macros/form_macros.html' import render_field %}
 
 {% block title %}{{ title }}{% endblock %}
 
@@ -17,7 +17,7 @@
       {% endif %}
     {% endwith %}
 
-    <form method="POST" action="{{ url_for('contact') }}" novalidate>
+    <form method="POST" action="{{ url_for('main.contact') }}" novalidate>
         {{ form.hidden_tag() }}
 
         {{ render_field(form.name) }}
