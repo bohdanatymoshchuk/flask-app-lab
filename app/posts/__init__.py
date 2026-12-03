@@ -8,4 +8,4 @@ post_bp = Blueprint(
     static_url_path="/posts/static"
 )
 
-from . import views 
+from . import models, views  # noqa: E402,F401
