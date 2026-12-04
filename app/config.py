@@ -11,6 +11,7 @@ class Config:
     """Базова конфігурація для всіх середовищ."""
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ECHO = os.environ.get('SQLALCHEMY_ECHO') == '1'
 
     # --- з лабораторної 5 (TinyDB + зображення товарів) ---
     PRODUCTS_DB_PATH = os.path.join(BASE_DIR, 'data', 'products.json')
