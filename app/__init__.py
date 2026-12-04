@@ -3,13 +3,20 @@ import os
 from flask import Flask, render_template, redirect, url_for, flash, request
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 
 from app.config import config
 
 
 class Base(DeclarativeBase):
-    pass
+    metadata = MetaData(naming_convention={
+        "ix": 'ix_%(column_0_label)s',
+        "uq": "uq_%(table_name)s_%(column_0_name)s",
+        "ck": "ck_%(table_name)s_%(constraint_name)s",
+        "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+        "pk": "pk_%(table_name)s"
+    })
 
 
 db = SQLAlchemy(model_class=Base)
@@ -33,6 +40,7 @@ def create_app(config_name=None):
     from app.products.views import products_bp
     from app.posts import post_bp
     from app.products import storage
+    from app.users import models as users_models  # noqa: F401
 
     app.register_blueprint(main_bp)
     app.register_blueprint(users_bp, url_prefix='/users')
