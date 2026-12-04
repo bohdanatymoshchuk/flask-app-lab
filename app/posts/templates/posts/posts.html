@@ -26,7 +26,7 @@
         <div class="card-body d-flex flex-column">
           <span class="badge bg-secondary post-category align-self-start mb-2">{{ post.category }}</span>
           <h5 class="card-title">{{ post.title }}</h5>
-          <p class="post-meta">{{ post.posted.strftime('%d.%m.%Y %H:%M') }} · {{ post.author }}</p>
+          <p class="post-meta">{{ post.posted.strftime('%d.%m.%Y %H:%M') }} · {{ post.user.username if post.user else '—' }}</p>
           <p class="card-text">{{ post.content[:100] }}</p>
           <a href="{{ url_for('posts.detail_post', id=post.id) }}"
              class="btn btn-primary mt-auto">Детальніше</a>
