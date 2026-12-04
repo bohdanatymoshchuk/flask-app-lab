@@ -23,6 +23,7 @@ def add_post():
     form = PostForm()
     if form.validate_on_submit():
         post = Post(
+            user_id=form.author_id.data,
             title=form.title.data,
             content=form.content.data,
             is_active=form.enabled.data,
@@ -43,6 +44,7 @@ def edit_post(id):
     if request.method == 'GET':
         form.publish_date.data = post.posted
         form.enabled.data = post.is_active
+        form.author_id.data = post.user_id
 
     if form.validate_on_submit():
         post.title = form.title.data
@@ -50,6 +52,7 @@ def edit_post(id):
         post.category = form.category.data
         post.posted = form.publish_date.data
         post.is_active = form.enabled.data
+        post.user_id = form.author_id.data
         db.session.commit()
         flash('Пост оновлено!', 'success')
         return redirect(url_for('posts.detail_post', id=post.id))

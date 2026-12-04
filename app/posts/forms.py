@@ -5,6 +5,9 @@ from wtforms import (StringField, TextAreaField, BooleanField, SelectField,
                      DateTimeLocalField, SubmitField)
 from wtforms.validators import DataRequired, Length
 
+from app import db
+from app.users.models import User
+
 CATEGORIES = [
     ('news', 'Новина'),
     ('publication', 'Публікація'),
@@ -30,9 +33,15 @@ class PostForm(FlaskForm):
     category = SelectField('Категорія', choices=CATEGORIES, validators=[
         DataRequired(message='Оберіть категорію.'),
     ])
+    author_id = SelectField('Автор', coerce=int, validators=[
+        DataRequired(message='Оберіть автора.'),
+    ])
     submit = SubmitField('Зберегти')
 
-
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        users = db.session.scalars(db.select(User).order_by(User.id)).all()
+        self.author_id.choices = [(u.id, u.username) for u in users]
 
 class DeleteForm(FlaskForm):
     submit = SubmitField('Видалити')
