@@ -8,7 +8,7 @@
     <div class="mb-3">
       {{ field.label(class="form-label") }}
 
-      {% if field.type == 'SelectField' %}
+      {% if field.type in ('SelectField', 'SelectMultipleField') %}
         {{ field(class="form-select " + ("is-invalid" if field.errors else ""), **kwargs) }}
       {% else %}
         {{ field(class="form-control " + ("is-invalid" if field.errors else ""), **kwargs) }}

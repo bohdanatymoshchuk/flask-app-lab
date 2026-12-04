@@ -1,0 +1,25 @@
+2026-12-05 01:30:37,947 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-05 01:30:37,956 INFO sqlalchemy.engine.Engine SELECT posts.id, posts.title, posts.content, posts.posted, posts.category, posts.is_active, posts.user_id, users_1.id AS id_1, users_1.username, users_1.email, users_1.password 
+FROM posts LEFT OUTER JOIN users AS users_1 ON users_1.id = posts.user_id ORDER BY posts.id DESC
+2026-12-05 01:30:37,956 INFO sqlalchemy.engine.Engine [generated in 0.00045s] ()
+2026-12-05 01:30:37,962 INFO sqlalchemy.engine.Engine SELECT post_tags.post_id, tags.id, tags.name 
+FROM post_tags JOIN tags ON tags.id = post_tags.tag_id 
+WHERE post_tags.post_id IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-05 01:30:37,962 INFO sqlalchemy.engine.Engine [generated in 0.00048s] (15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
+Extra post 5 user1 ['Tech', 'Art', 'Science']
+Extra post 4 user2 ['Tech', 'Art']
+Extra post 3 user1 ['Tech']
+Extra post 2 user2 ['Tech', 'Art', 'Science']
+Extra post 1 user1 ['Tech', 'Art']
+test post 3 user1 ['Art', 'Science']
+Test 2 post user1 ['Tech', 'LifeStyle']
+Third Post user1 ['Science']
+Second Post user1 ['Tech']
+First Post user1 ['Tech', 'Art']
+post user2 []
+Post 4 user1 []
+Post 3 user1 []
+Post 2 user2 []
+Post 1 user2 []
+Варіант: eager; дописів: 15; SELECT: 2
+2026-12-05 01:30:37,967 INFO sqlalchemy.engine.Engine ROLLBACK

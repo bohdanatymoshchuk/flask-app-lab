@@ -22,3 +22,15 @@
     font-size: .85rem;
     color: #6c757d;
 }
+.tag-link {
+    color: #f39c12;
+    font-weight: 600;
+    text-decoration: none;
+}
+.tag-link:hover {
+    color: #d35400;
+    text-decoration: underline;
+}
+.tag-sep {
+    color: #adb5bd;
+}
