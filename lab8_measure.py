@@ -40,3 +40,4 @@ with app.app_context():
         )
 
     print(f'Варіант: {mode}; дописів: {len(posts)}; SELECT: {len(selects)}')
+    

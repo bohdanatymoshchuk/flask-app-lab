@@ -1,0 +1,89 @@
+2026-12-05 01:30:19,816 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-05 01:30:19,839 INFO sqlalchemy.engine.Engine SELECT posts.id, posts.title, posts.content, posts.posted, posts.category, posts.is_active, posts.user_id 
+FROM posts ORDER BY posts.id DESC
+2026-12-05 01:30:19,839 INFO sqlalchemy.engine.Engine [generated in 0.00060s] ()
+2026-12-05 01:30:19,849 INFO sqlalchemy.engine.Engine SELECT users.id, users.username, users.email, users.password 
+FROM users 
+WHERE users.id = ?
+2026-12-05 01:30:19,849 INFO sqlalchemy.engine.Engine [generated in 0.00039s] (1,)
+2026-12-05 01:30:19,854 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,855 INFO sqlalchemy.engine.Engine [generated in 0.00044s] (15,)
+Extra post 5 user1 ['Tech', 'Art', 'Science']
+2026-12-05 01:30:19,857 INFO sqlalchemy.engine.Engine SELECT users.id, users.username, users.email, users.password 
+FROM users 
+WHERE users.id = ?
+2026-12-05 01:30:19,857 INFO sqlalchemy.engine.Engine [cached since 0.008374s ago] (2,)
+2026-12-05 01:30:19,858 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,859 INFO sqlalchemy.engine.Engine [cached since 0.004519s ago] (14,)
+Extra post 4 user2 ['Tech', 'Art']
+2026-12-05 01:30:19,860 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,860 INFO sqlalchemy.engine.Engine [cached since 0.006155s ago] (13,)
+Extra post 3 user1 ['Tech']
+2026-12-05 01:30:19,861 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,862 INFO sqlalchemy.engine.Engine [cached since 0.007605s ago] (12,)
+Extra post 2 user2 ['Tech', 'Art', 'Science']
+2026-12-05 01:30:19,863 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,863 INFO sqlalchemy.engine.Engine [cached since 0.009216s ago] (11,)
+Extra post 1 user1 ['Tech', 'Art']
+2026-12-05 01:30:19,864 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,865 INFO sqlalchemy.engine.Engine [cached since 0.0108s ago] (10,)
+test post 3 user1 ['Art', 'Science']
+2026-12-05 01:30:19,866 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,866 INFO sqlalchemy.engine.Engine [cached since 0.01225s ago] (9,)
+Test 2 post user1 ['Tech', 'LifeStyle']
+2026-12-05 01:30:19,868 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,868 INFO sqlalchemy.engine.Engine [cached since 0.01398s ago] (8,)
+Third Post user1 ['Science']
+2026-12-05 01:30:19,869 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,869 INFO sqlalchemy.engine.Engine [cached since 0.01535s ago] (7,)
+Second Post user1 ['Tech']
+2026-12-05 01:30:19,870 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,871 INFO sqlalchemy.engine.Engine [cached since 0.0167s ago] (6,)
+First Post user1 ['Tech', 'Art']
+2026-12-05 01:30:19,872 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,872 INFO sqlalchemy.engine.Engine [cached since 0.01799s ago] (5,)
+post user2 []
+2026-12-05 01:30:19,873 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,874 INFO sqlalchemy.engine.Engine [cached since 0.02018s ago] (4,)
+Post 4 user1 []
+2026-12-05 01:30:19,876 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,876 INFO sqlalchemy.engine.Engine [cached since 0.02173s ago] (3,)
+Post 3 user1 []
+2026-12-05 01:30:19,877 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,877 INFO sqlalchemy.engine.Engine [cached since 0.023s ago] (2,)
+Post 2 user2 []
+2026-12-05 01:30:19,878 INFO sqlalchemy.engine.Engine SELECT tags.id, tags.name 
+FROM tags, post_tags 
+WHERE ? = post_tags.post_id AND tags.id = post_tags.tag_id
+2026-12-05 01:30:19,878 INFO sqlalchemy.engine.Engine [cached since 0.02426s ago] (1,)
+Post 1 user2 []
+Варіант: lazy; дописів: 15; SELECT: 18
+2026-12-05 01:30:19,879 INFO sqlalchemy.engine.Engine ROLLBACK
