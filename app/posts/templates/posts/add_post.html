@@ -13,8 +13,9 @@
     {{ render_field(form.title) }}
     {{ render_field(form.content) }}
     {{ render_field(form.category) }}
-        {{ render_field(form.author_id) }}
+    {{ render_field(form.author_id) }}
     {{ render_field(form.publish_date) }}
+    {{ render_field(form.tags, size=5) }}
     {{ render_field(form.enabled) }}
 
     <div class="d-flex gap-2">
