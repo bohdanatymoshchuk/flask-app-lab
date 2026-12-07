@@ -1,4 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, make_response
+from flask import (Blueprint, render_template, request, redirect,
+                   url_for, flash, session, make_response)
+
+from app import db
+from app.users.forms import RegistrationForm, LoginForm
+from app.users.models import User
 
 users_bp = Blueprint('users', __name__, template_folder='templates')
 
@@ -94,4 +99,19 @@ def set_theme(theme):
         resp.set_cookie('theme', theme, max_age=3600*24*30)
         flash(f'Встановлено тему: {theme}', 'info')
     return resp
+
+@users_bp.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+    if form.validate_on_submit():
+        user = User(
+            username=form.username.data,
+            email=form.email.data,
+            password=User.hash_password(form.password.data),
+        )
+        db.session.add(user)
+        db.session.commit()
+        flash(f'Акаунт створено для {user.username}! Тепер ви можете увійти.', 'success')
+        return redirect(url_for('users.login'))
+    return render_template('users/register.html', form=form, title='Реєстрація')
 
