@@ -5,6 +5,7 @@ from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
+from flask_bcrypt import Bcrypt
 
 from app.config import config
 
@@ -21,6 +22,7 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 migrate = Migrate()
+bcrypt = Bcrypt()
 
 
 def create_app(config_name=None):
@@ -34,6 +36,7 @@ def create_app(config_name=None):
 
     db.init_app(app)
     migrate.init_app(app, db, render_as_batch=True)
+    bcrypt.init_app(app)
 
     from app.views import main_bp
     from app.users.views import users_bp

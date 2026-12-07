@@ -13,7 +13,6 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = os.environ.get('SQLALCHEMY_ECHO') == '1'
 
-    # --- з лабораторної 5 (TinyDB + зображення товарів) ---
     PRODUCTS_DB_PATH = os.path.join(BASE_DIR, 'data', 'products.json')
     UPLOAD_FOLDER = os.path.join(BASE_DIR, 'app', 'products', 'static', 'uploads')
     MAX_IMAGE_SIZE = 2 * 1024 * 1024
@@ -28,13 +27,14 @@ class DevelopmentConfig(Config):
 class TestingConfig(Config):
     TESTING = True
     WTF_CSRF_ENABLED = False
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'      # окрема БД у пам'яті для тестів
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
     PRODUCTS_DB_PATH = os.path.join(tempfile.gettempdir(), 'test_products.json')
+    BCRYPT_LOG_ROUNDS = 4
 
 
 class ProductionConfig(Config):
     DEBUG = False
-    SECRET_KEY = os.environ.get('SECRET_KEY')           # у production без запасного значення
+    SECRET_KEY = os.environ.get('SECRET_KEY')
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'sqlite:///data.sqlite'
 
 
