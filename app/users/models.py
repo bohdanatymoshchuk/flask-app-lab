@@ -1,10 +1,11 @@
+from flask_login import UserMixin
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app import db
+from app import db, bcrypt, login_manager
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     __tablename__ = 'users'
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -17,3 +18,17 @@ class User(db.Model):
 
     def __repr__(self):
         return f"User('{self.email}')"
+    
+    @staticmethod
+    def hash_password(password: str) -> str:
+        return bcrypt.generate_password_hash(password).decode('utf-8')
+
+    def check_password(self, password: str) -> bool:
+        try:
+            return bcrypt.check_password_hash(self.password, password)
+        except ValueError:
+            return False
+        
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
