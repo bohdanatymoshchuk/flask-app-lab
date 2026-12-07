@@ -14,19 +14,15 @@ USERS_DATA = {
 
 @users_bp.route('/login', methods=['GET', 'POST'])
 def login():
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-
-        if username in USERS_DATA and USERS_DATA[username] == password:
-            session['username'] = username
-            flash('Ви успішно авторизувалися!', 'success')
-            return redirect(url_for('users.profile'))
-        else:
-            flash('Wrong data! Try again!', 'danger')
-            return redirect(url_for('users.login'))
-
-    return render_template('users/login.html', title='Вхід')
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = db.session.scalar(db.select(User).where(User.email == form.email.data))
+        if user and user.check_password(form.password.data):
+            session['username'] = user.username
+            flash(f'Вітаю, {user.username}! Ви успішно увійшли.', 'success')
+            return redirect(url_for('users.account'))
+        flash('Невірний email або пароль.', 'danger')
+    return render_template('users/login.html', form=form, title='Вхід')
 
 
 @users_bp.route('/profile', methods=['GET'])
@@ -42,7 +38,7 @@ def profile():
                            cookies=current_cookies)
 
 
-@users_bp.route('/logout', methods=['GET', 'POST'])
+@users_bp.route('/logout')
 def logout():
     session.pop('username', None)
     flash('Ви вийшли з системи.', 'info')
@@ -114,4 +110,13 @@ def register():
         flash(f'Акаунт створено для {user.username}! Тепер ви можете увійти.', 'success')
         return redirect(url_for('users.login'))
     return render_template('users/register.html', form=form, title='Реєстрація')
+
+@users_bp.route('/account')
+def account():
+    username = session.get('username')
+    if not username:
+        flash('Будь ласка, увійдіть у систему.', 'warning')
+        return redirect(url_for('users.login'))
+    user = db.session.scalar(db.select(User).where(User.username == username))
+    return render_template('users/account.html', user=user, title='Акаунт')
 
