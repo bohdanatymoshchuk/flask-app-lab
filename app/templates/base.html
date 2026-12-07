@@ -45,11 +45,16 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="/">Резюме</a></li>
-            <li class="nav-item"><a class="nav-link" href="/users/login">Вхід</a></li>
-            <li class="nav-item"><a class="nav-link" href="/users/profile">Профіль</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('products.list_products') }}">Товари</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ url_for('main.contact') }}">Контакти</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('posts.list_posts') }}">Пости</a></li>
+            {% if current_user.is_authenticated %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.users_list') }}">Користувачі</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.account') }}">Профіль</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.logout') }}">Вихід</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.register') }}">Реєстрація</a></li>
+            {% endif %}
           </ul>
         </div>
       </div>
