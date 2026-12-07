@@ -120,3 +120,7 @@ def account():
     user = db.session.scalar(db.select(User).where(User.username == username))
     return render_template('users/account.html', user=user, title='Акаунт')
 
+@users_bp.route('/list')
+def users_list():
+    users = db.session.scalars(db.select(User).order_by(User.id)).all()
+    return render_template('users/users_list.html', users=users, title='Користувачі')
