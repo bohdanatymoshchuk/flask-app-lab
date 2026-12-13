@@ -12,9 +12,17 @@ class User(db.Model, UserMixin):
     username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     password: Mapped[str] = mapped_column(String(128), nullable=False)
-
     posts: Mapped[list['Post']] = relationship(
         back_populates='user', cascade='all, delete-orphan')
+    role: Mapped[str] = mapped_column(String(20), nullable=False, default='customer',
+                                      server_default='customer')
+    wishlist: Mapped[list['Product']] = relationship(secondary='wishlist_items',
+                                                     back_populates='wished_by')
+    orders: Mapped[list['Order']] = relationship(back_populates='user')
+
+    @property
+    def is_admin(self):
+        return self.role == 'admin'
 
     def __repr__(self):
         return f"User('{self.email}')"
