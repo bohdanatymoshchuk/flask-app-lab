@@ -44,17 +44,21 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="/">Резюме</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('products.list_products') }}">Товари</a></li>
-            <li class="nav-item"><a class="nav-link" href="{{ url_for('main.contact') }}">Контакти</a></li>
-            {% if current_user.is_authenticated %}
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.users_list') }}">Користувачі</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.account') }}">Профіль</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.logout') }}">Вихід</a></li>
-            {% else %}
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a></li>
-              <li class="nav-item"><a class="nav-link" href="{{ url_for('users.register') }}">Реєстрація</a></li>
-            {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('products.list_products') }}">Каталог</a></li>
+          {# ФАЗА 3: тут додамо «Кошик» #}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('main.contact') }}">Контакти</a></li>
+          {% if current_user.is_authenticated %}
+          {# ФАЗА 4: «Замовлення»; ФАЗА 5: «Обране» #}
+          {% if current_user.is_admin %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('products.manage_products') }}">Товари (адмін)</a></li>
+            {# ФАЗА 6: тут додамо «Адмінка» #}
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.account') }}">Профіль</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.logout') }}">Вихід</a></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.login') }}">Вхід</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.register') }}">Реєстрація</a></li>
+          {% endif %}
           </ul>
         </div>
       </div>
