@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'macros/shop_macros.html' import product_card %}
+
+{% block title %}Список бажань{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-4">Список бажань</h1>
+
+  {% if not products %}
+    <div class="alert alert-info">
+      Ви ще нічого не додали. Натискайте ♡ на картках товарів у <a href="{{ url_for('products.list_products') }}">каталозі</a>.
+    </div>
+  {% endif %}
+
+  <div class="row">
+    {% for product in products %}
+      {{ product_card(product, True, True) }}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

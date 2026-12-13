@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Замовлення №{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <a href="{{ url_for('shop.order_history') }}" class="btn btn-outline-secondary mb-3">← До замовлень</a>
+  {% set colors = {'new': 'primary', 'processing': 'info', 'shipped': 'warning', 'completed': 'success', 'cancelled': 'secondary'} %}
+
+  <h1>Замовлення №{{ order.id }}
+    <span class="badge bg-{{ colors.get(order.status, 'secondary') }} fs-6">{{ order.status_label }}</span>
+  </h1>
+  <p class="text-muted">Створено: {{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+
+  <div class="row">
+    <div class="col-md-8">
+      <table class="table">
+        <thead><tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr></thead>
+        <tbody>
+          {% for item in order.items %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ '%.2f'|format(item.unit_price) }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ '%.2f'|format(item.line_total) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="mb-1">Сума: {{ '%.2f'|format(order.subtotal) }} грн</p>
+      {% if order.discount %}
+        <p class="mb-1 text-success">Знижка{% if order.promo_code %} ({{ order.promo_code.code }}){% endif %}: −{{ '%.2f'|format(order.discount) }} грн</p>
+      {% endif %}
+      <p class="fs-4 fw-bold">До сплати: {{ '%.2f'|format(order.total) }} грн</p>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5>Доставка</h5>
+          <p class="mb-1">{{ order.full_name }}</p>
+          <p class="mb-1">{{ order.phone }}</p>
+          <p class="mb-1">{{ order.address }}</p>
+          {% if order.comment %}<p class="text-muted mb-0">{{ order.comment }}</p>{% endif %}
+        </div>
+      </div>
+      {% if order.status == 'new' and order.user_id == current_user.id %}
+        <form method="POST" action="{{ url_for('shop.cancel_order', order_id=order.id) }}" class="mt-3" onsubmit="return confirm('Скасувати замовлення?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-outline-danger w-100">Скасувати замовлення</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Кошик{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-4">Кошик</h1>
+
+  {% if not totals['items'] %}
+    <div class="alert alert-info">
+      Кошик порожній. <a href="{{ url_for('products.list_products') }}">Перейти до каталогу</a>
+    </div>
+  {% else %}
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Товар</th><th>Ціна</th><th style="width: 170px;">Кількість</th><th>Сума</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in totals['items'] %}
+        <tr>
+          <td>
+            <a href="{{ url_for('products.detail_product', product_id=item.product.id) }}">{{ item.product.name }}</a>
+            {% if not item.enough %}
+              <div class="text-danger small">Доступно лише {{ item.product.quantity }} шт., змініть кількість.</div>
+            {% endif %}
+          </td>
+          <td>{{ '%.2f'|format(item.product.price) }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('shop.update_cart', product_id=item.product.id) }}" class="d-flex gap-1">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.quantity }}" class="form-control form-control-sm">
+              <button type="submit" class="btn btn-sm btn-outline-secondary">OK</button>
+            </form>
+          </td>
+          <td>{{ '%.2f'|format(item.line_total) }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('shop.remove_item', product_id=item.product.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger" title="Видалити">×</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <h5>Промокод</h5>
+        {% if totals['promo'] %}
+          <p>Застосовано: <strong>{{ totals['promo'].code }}</strong></p>
+          <form method="POST" action="{{ url_for('shop.remove_promo') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Прибрати промокод</button>
+          </form>
+        {% else %}
+          <form method="POST" action="{{ url_for('shop.apply_promo') }}" class="d-flex gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="code" class="form-control" placeholder="Введіть код" maxlength="32">
+            <button type="submit" class="btn btn-outline-dark">Застосувати</button>
+          </form>
+        {% endif %}
+      </div>
+
+      <div class="col-md-6 text-end">
+        <p class="mb-1">Сума: {{ '%.2f'|format(totals['subtotal']) }} грн</p>
+        {% if totals['discount'] %}
+          <p class="mb-1 text-success">Знижка: −{{ '%.2f'|format(totals['discount']) }} грн</p>
+        {% endif %}
+        <p class="fs-4 fw-bold">До сплати: {{ '%.2f'|format(totals['total']) }} грн</p>
+
+        <div class="d-flex justify-content-end gap-2">
+          <form method="POST" action="{{ url_for('shop.clear') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline-danger">Очистити кошик</button>
+          </form>
+          {% if totals['all_enough'] %}
+              <a href="{{ url_for('shop.checkout') }}" class="btn btn-success">Оформити замовлення</a>
+          {% else %}
+              <button type="button" class="btn btn-success" disabled>Оформити замовлення</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
