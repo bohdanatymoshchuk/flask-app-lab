@@ -125,6 +125,7 @@ def cancel_order(order_id):
         restock_order(order)
         order.status = 'cancelled'
         db.session.commit()
+        current_app.logger.info('Замовлення №%s скасовано користувачем %s', order.id, current_user.email)
         send_status_change(order)
         flash('Замовлення скасовано, товари повернено на склад.', 'info')
     return redirect(url_for('shop.order_detail', order_id=order.id))

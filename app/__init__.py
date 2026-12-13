@@ -1,4 +1,5 @@
 import os
+import logging 
 
 from flask import Flask, flash, redirect, render_template, request, url_for
 from flask_bcrypt import Bcrypt
@@ -10,6 +11,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import generate_csrf
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
+from logging.handlers import RotatingFileHandler
 
 from app.config import config
 
@@ -31,12 +33,23 @@ login_manager = LoginManager()
 mail = Mail()
 ckeditor = CKEditor()
 
+def configure_logging(app):
+    if app.testing:
+        return
+    os.makedirs('logs', exist_ok=True)
+    handler = RotatingFileHandler('logs/shop.log', maxBytes=1_000_000,
+                                  backupCount=3, encoding='utf-8')
+    handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
+    handler.setLevel(logging.INFO)
+    app.logger.addHandler(handler)
+    app.logger.setLevel(logging.INFO)
 
 def create_app(config_name=None):
     config_name = config_name or os.environ.get('FLASK_CONFIG', 'development')
 
     app = Flask(__name__)
     app.config.from_object(config[config_name])
+    configure_logging(app)
 
     if config_name == 'production' and not app.config.get('SECRET_KEY'):
         raise RuntimeError('У production потрібно задати SECRET_KEY у змінних середовища.')

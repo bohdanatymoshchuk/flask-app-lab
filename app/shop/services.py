@@ -65,6 +65,7 @@ def create_order(user, form):
 
         db.session.add(order)
         db.session.commit()
+        current_app.logger.info('Замовлення №%s оформлено: %s, сума %.2f грн', order.id, user.email, order.total)
     except StockError:
         db.session.rollback()
         raise
