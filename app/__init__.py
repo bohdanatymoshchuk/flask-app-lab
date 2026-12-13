@@ -15,6 +15,8 @@ from logging.handlers import RotatingFileHandler
 
 from app.config import config
 
+from sqlalchemy import MetaData
+from sqlalchemy.orm import DeclarativeBase
 
 class Base(DeclarativeBase):
     metadata = MetaData(naming_convention={
