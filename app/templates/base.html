@@ -51,7 +51,7 @@
           </li>
           <li class="nav-item"><a class="nav-link" href="{{ url_for('main.contact') }}">Контакти</a></li>
           {% if current_user.is_authenticated %}
-          {# ФАЗА 4: «Замовлення»; ФАЗА 5: «Обране» #}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('shop.order_history') }}">Замовлення</a></li>
           {% if current_user.is_admin %}
             <li class="nav-item"><a class="nav-link" href="{{ url_for('products.manage_products') }}">Товари (адмін)</a></li>
             {# ФАЗА 6: тут додамо «Адмінка» #}

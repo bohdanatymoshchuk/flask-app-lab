@@ -1,8 +1,15 @@
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import (Blueprint, abort, current_app, flash, redirect,
+                   render_template, request, url_for)
+from flask_login import current_user, login_required
+from sqlalchemy import select
 
 from app import db
 from app.products.models import Product
 from app.shop import cart as cart_service
+from app.shop.forms import CheckoutForm
+from app.shop.mail import send_order_confirmation, send_status_change
+from app.shop.models import Order
+from app.shop.services import StockError, create_order, restock_order
 from app.utils import csrf_protect
 
 shop_bp = Blueprint('shop', __name__, template_folder='templates')
@@ -56,3 +63,68 @@ def remove_promo():
     cart_service.remove_promo()
     flash('Промокод прибрано.', 'info')
     return redirect(url_for('shop.view_cart'))
+
+@shop_bp.route('/checkout', methods=['GET', 'POST'])
+@login_required
+def checkout():
+    totals = cart_service.cart_totals()
+    if not totals['items']:
+        flash('Ваш кошик порожній.', 'info')
+        return redirect(url_for('products.list_products'))
+
+    form = CheckoutForm()
+    if request.method == 'GET':
+        form.full_name.data = current_user.username
+
+    if form.validate_on_submit():
+        try:
+            order = create_order(current_user, form)
+        except StockError as exc:
+            flash(str(exc), 'danger')
+            return redirect(url_for('shop.view_cart'))
+        send_order_confirmation(order)
+        flash(f'Замовлення №{order.id} оформлено! Лист із підтвердженням надіслано на {current_user.email}.', 'success')
+        return redirect(url_for('shop.order_detail', order_id=order.id))
+
+    return render_template('shop/checkout.html', form=form, totals=totals,
+                           title='Оформлення замовлення')
+
+
+@shop_bp.route('/orders')
+@login_required
+def order_history():
+    page = request.args.get('page', 1, type=int)
+    stmt = (select(Order).where(Order.user_id == current_user.id)
+            .order_by(Order.created_at.desc(), Order.id.desc()))
+    pagination = db.paginate(stmt, page=page,
+                             per_page=current_app.config['ORDERS_PER_PAGE'],
+                             error_out=False)
+    return render_template('shop/orders.html', pagination=pagination, title='Мої замовлення')
+
+
+@shop_bp.route('/orders/<int:order_id>')
+@login_required
+def order_detail(order_id):
+    order = db.get_or_404(Order, order_id)
+    if order.user_id != current_user.id and not current_user.is_admin:
+        abort(403)
+    return render_template('shop/order_detail.html', order=order,
+                           title=f'Замовлення №{order.id}')
+
+
+@shop_bp.route('/orders/<int:order_id>/cancel', methods=['POST'])
+@login_required
+@csrf_protect
+def cancel_order(order_id):
+    order = db.get_or_404(Order, order_id)
+    if order.user_id != current_user.id:
+        abort(403)
+    if order.status != 'new':
+        flash('Це замовлення вже не можна скасувати.', 'warning')
+    else:
+        restock_order(order)
+        order.status = 'cancelled'
+        db.session.commit()
+        send_status_change(order)
+        flash('Замовлення скасовано, товари повернено на склад.', 'info')
+    return redirect(url_for('shop.order_detail', order_id=order.id))

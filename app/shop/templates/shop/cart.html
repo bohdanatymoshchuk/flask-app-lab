@@ -74,7 +74,11 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-outline-danger">Очистити кошик</button>
           </form>
-          {# ФАЗА 4: тут додамо кнопку «Оформити замовлення» #}
+          {% if totals['all_enough'] %}
+              <a href="{{ url_for('shop.checkout') }}" class="btn btn-success">Оформити замовлення</a>
+          {% else %}
+              <button type="button" class="btn btn-success" disabled>Оформити замовлення</button>
+          {% endif %}
         </div>
       </div>
     </div>
