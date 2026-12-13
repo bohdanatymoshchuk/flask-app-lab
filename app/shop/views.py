@@ -128,3 +128,9 @@ def cancel_order(order_id):
         send_status_change(order)
         flash('Замовлення скасовано, товари повернено на склад.', 'info')
     return redirect(url_for('shop.order_detail', order_id=order.id))
+
+@shop_bp.route('/wishlist')
+@login_required
+def wishlist():
+    products = sorted(current_user.wishlist, key=lambda p: p.id, reverse=True)
+    return render_template('shop/wishlist.html', products=products, title='Список бажань')
