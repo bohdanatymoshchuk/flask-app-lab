@@ -1,3 +1,4 @@
+from flask import current_app
 from sqlalchemy import or_, update
 
 from app import db
